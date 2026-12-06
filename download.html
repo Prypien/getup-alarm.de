@@ -11,13 +11,13 @@
   <meta property="og:title" content="GET UP! – der Wecker mit Aufgaben" />
   <meta property="og:description" content="Kein Snooze. Der Wecker geht erst aus, wenn du eine Aufgabe löst. Jetzt laden für iPhone und Android." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://getup-alarm.de/app" />
+  <meta property="og:url" content="https://getup-alarm.de/download" />
   <meta property="og:image" content="https://getup-alarm.de/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <!--
-    Ein Link zum Teilen: getup-alarm.de/app
+    Ein Link zum Teilen: getup-alarm.de/download
     - iPhone und iPad  -> App Store
     - Android          -> Google Play
     - alles andere     -> diese Seite mit beiden Knöpfen
@@ -45,7 +45,7 @@
     } catch (e) { /* alter Browser: ohne Kennung weiter */ }
 
     window.getupStores = { ios: IOS, play: play, target: isIOS ? IOS : (isAndroid ? play : null) };
-    // Ohne „?bleiben“ geht es sofort weiter. Mit getup-alarm.de/app?bleiben sieht man die Seite auch auf dem Handy.
+    // Ohne „?bleiben“ geht es sofort weiter. Mit getup-alarm.de/download?bleiben sieht man die Seite auch auf dem Handy.
     if (window.getupStores.target && !/[?&]bleiben\b/.test(location.search)) {
       document.documentElement.classList.add('leitet-weiter');
       location.replace(window.getupStores.target);
