@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GET UP! – App laden</title>
+  <meta name="description" content="GET UP! laden: auf dem iPhone im App Store, auf Android bei Google Play." />
+  <!-- Ein Weiterleitungslink gehört nicht in den Suchindex. -->
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#E8344E" />
+  <meta property="og:title" content="GET UP! – der Wecker mit Aufgaben" />
+  <meta property="og:description" content="Kein Snooze. Der Wecker geht erst aus, wenn du eine Aufgabe löst. Jetzt laden für iPhone und Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://getup-alarm.de/app" />
+  <meta property="og:image" content="https://getup-alarm.de/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!--
+    Ein Link zum Teilen: getup-alarm.de/app
+    - iPhone und iPad  -> App Store
+    - Android          -> Google Play
+    - alles andere     -> diese Seite mit beiden Knöpfen
+    Angehängte utm_*-Angaben gehen bei Google Play als „referrer“ mit, damit die Play Console sie den
+    Installationen zuordnen kann. Alles andere (z. B. fbclid von Instagram) wird nicht weitergegeben und stört nicht.
+  -->
+  <script>
+  (function () {
+    var IOS = 'https://apps.apple.com/de/app/id6818147917';
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.jenpreisser.gtfoob';
+
+    var ua = navigator.userAgent || '';
+    // iPadOS gibt sich in Safari als Mac aus; ein Mac hat aber keinen Touchscreen.
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = !isIOS && /Android/i.test(ua);
+
+    var play = PLAY;
+    try {
+      var params = new URLSearchParams(location.search), utm = [];
+      params.forEach(function (v, k) {
+        if (/^utm_[a-z]+$/i.test(k) && v) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+      });
+      if (utm.length) play += '&referrer=' + encodeURIComponent(utm.join('&'));
+    } catch (e) { /* alter Browser: ohne Kennung weiter */ }
+
+    window.getupStores = { ios: IOS, play: play, target: isIOS ? IOS : (isAndroid ? play : null) };
+    // Ohne „?bleiben“ geht es sofort weiter. Mit getup-alarm.de/app?bleiben sieht man die Seite auch auf dem Handy.
+    if (window.getupStores.target && !/[?&]bleiben\b/.test(location.search)) {
+      document.documentElement.classList.add('leitet-weiter');
+      location.replace(window.getupStores.target);
+    }
+  })();
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .store { text-align: center; }
+    .store .hero-visual img { width: 128px; }
+    .store .lede { margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 28px 0 8px; }
+    .badges a { display: inline-block; line-height: 0; border-radius: 12px; }
+    .badges img { height: 56px; width: auto; }
+    .hinweis { display: none; }
+    .leitet-weiter .hinweis { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap store">
+    <div class="hero-visual"><picture><source srcset="/icon-night.png?v=3" media="(prefers-color-scheme: dark)" /><img src="/icon.png?v=3" alt="GET UP! App-Symbol" width="512" height="512" decoding="async" /></picture></div>
+    <h1>GET UP! laden</h1>
+    <p class="lede">Der Wecker, der erst aus ist, wenn du eine Aufgabe gelöst hast. Kein Snooze, keine Ausreden.</p>
+
+    <p class="hinweis card" style="margin-top: 26px;">Einen Moment, der Store öffnet sich gleich. Falls nicht, tippe
+      unten auf deinen Store.</p>
+
+    <div class="badges">
+      <a id="ios" href="https://apps.apple.com/de/app/id6818147917"><img src="/img/badge-app-store-de.svg" alt="Laden im App Store" width="168" height="56" /></a>
+      <a id="play" href="https://play.google.com/store/apps/details?id=com.jenpreisser.gtfoob"><img src="/img/badge-google-play-de.png" alt="Jetzt bei Google Play" width="188" height="56" /></a>
+    </div>
+    <p><small>Für iPhone und Android.</small></p>
+
+    <a class="backlink" href="/">&#9666; Was ist GET UP!?</a>
+  </div>
+
+  <footer class="foot">
+    <p>&copy; 2026 Jen Eric Prei&szlig;er &middot;
+      <a href="/privacy.html">Datenschutz</a> &middot;
+      <a href="/impressum.html">Impressum</a> &middot;
+      <a href="mailto:support@getup-alarm.de">support@getup-alarm.de</a></p>
+  </footer>
+  <script>
+    // Der Google-Play-Knopf trägt die Werbe-Kennung mit, wenn eine da war.
+    if (window.getupStores) document.getElementById('play').href = window.getupStores.play;
+  </script>
+</body>
+</html>
