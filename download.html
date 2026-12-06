@@ -39,7 +39,7 @@
     try {
       var params = new URLSearchParams(location.search), utm = [];
       params.forEach(function (v, k) {
-        if (/^utm_[a-z]+$/i.test(k) && v) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+        if (/^utm_[a-z0-9_]+$/i.test(k) && v) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
       });
       if (utm.length) play += '&referrer=' + encodeURIComponent(utm.join('&'));
     } catch (e) { /* alter Browser: ohne Kennung weiter */ }
