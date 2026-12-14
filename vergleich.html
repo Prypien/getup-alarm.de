@@ -35,9 +35,19 @@
     .ctl button[aria-pressed="true"] { background: var(--cherry); color: var(--cream); }
     .ctl button:disabled { opacity: .45; cursor: default; }
     .live { font-size: .9rem; color: var(--soft); margin-top: 6px; min-height: 1.4em; }
-    .list h2 { margin-top: 0; }
-    .list ul { padding-left: 1.2em; }
-    .list li { margin: 6px 0; }
+    .checks { background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); padding: 16px 18px; margin-top: 34px; }
+    .checks h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; margin: 0 0 4px; }
+    .checks .count { font-weight: 700; color: var(--cherry); margin: 0 0 10px; }
+    .checks h3 { font-size: 1rem; margin: 14px 0 4px; }
+    .checks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .checks label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 4px; cursor: pointer; border-radius: 10px; }
+    .checks label:hover { background: var(--paper); }
+    .checks input { width: 24px; height: 24px; flex: none; margin: 1px 0 0; accent-color: var(--cherry); }
+    .checks input:checked + span { text-decoration: line-through; color: var(--soft); }
+    .checks .auto { font-size: .85rem; font-weight: 700; margin-left: 6px; }
+    .checks .ok { color: var(--teal); } .checks .bad { color: var(--cherry); }
+    .checks .reset { font: 600 .9rem var(--font-body); background: none; border: 0; text-decoration: underline; cursor: pointer; color: var(--soft); min-height: 44px; padding: 0; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 28px; }
     @media (max-width: 560px) { .row { padding: 10px; } .pair { gap: 8px; } .ctl button { padding: 6px 10px; font-size: .85rem; } }
   </style>
 </head>
@@ -61,28 +71,25 @@
         <label class="go" for="file">Mein Video laden</label>
         <span class="info" id="info">Dein Video bleibt auf deinem Gerät. Es wird nirgends hochgeladen.</span>
       </div>
-      <p class="tipp"><b>So geht’s:</b> Tipp links auf das Instagram-Video. Dein Video rechts startet automatisch im selben Moment von vorn. Nochmal tippen hält beide an. Ton kommt erst mal nur vom Vorbild, deinen Ton schaltest du mit „Mein Ton“ dazu.</p>
+      <p class="tipp"><b>So geht’s:</b> Tipp links auf das Instagram-Video. Dann laufen beide Videos gleichzeitig. Nochmal tippen hält beide an, ein weiterer Tipp lässt beide weiterlaufen. Der Ton kommt von deinem Video, mit „Mein Ton“ schaltest du ihn aus.</p>
     </div>
   </section>
 
   <section class="panel paper">
     <div class="inner gutter check">
+      <div class="checks" id="checks">
+        <h2>Checkliste vor dem Einreichen</h2>
+        <p class="count" id="count"></p>
+        <div class="two">
+          <div><h3>Das wollen wir</h3><ul id="ck-ja"></ul><h3>Technik</h3><ul id="ck-tech"></ul></div>
+          <div><h3>Das geht nicht</h3><ul id="ck-nein"></ul></div>
+        </div>
+        <button type="button" class="reset" id="reset">Alle Haken entfernen</button>
+      </div>
       <div class="rows" id="rows"></div>
     </div>
   </section>
 
-  <section class="panel yellow">
-    <div class="inner gutter check list">
-      <h2 class="pop"><span class="sm">Darauf</span><span class="lg">achten wir.</span></h2>
-      <ul>
-        <li>Hook in den ersten 2 Sekunden, am besten als Frage: „Was ist das für ein Wecker?!“</li>
-        <li>Der Wecker gehört Partner, Freund oder Mitbewohner, aber du wirst davon geweckt.</li>
-        <li>Echtzeit: halb wach die Aufgaben lösen, bis der Wecker aus ist. Kein Abspann, kein Aufruf am Ende.</li>
-        <li>15 bis 45 Sekunden, Hochformat 9:16, mindestens 1080 × 1920, Ton an oder Untertitel.</li>
-      </ul>
-      <p><a class="go" href="partner.html">Zum Creator-Programm</a></p>
-    </div>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -132,8 +139,8 @@
         <div class="side"><p>Vorbild</p><div class="frame">${left}</div></div>
         <div class="side"><p>Dein Video</p><div class="frame mine" id="m${i}"><div class="empty">Lade oben dein Video, dann erscheint es hier.</div></div>
           <div class="ctl">
-            <button type="button" data-act="play" data-i="${i}" disabled>Mein Video ▶</button>
-            <button type="button" data-act="sound" data-i="${i}" aria-pressed="false" disabled>Mein Ton</button>
+            <button type="button" data-act="play" data-i="${i}" disabled>Nur mein Video ▶</button>
+            <button type="button" data-act="sound" data-i="${i}" aria-pressed="true" disabled>Mein Ton</button>
           </div>
           <div class="live" id="l${i}"></div>
         </div>
@@ -142,7 +149,7 @@
   }).join('');
 
   const vids = [];
-  let url = null, soundOn = false;
+  let url = null, soundOn = true;
   const fmt = s => isFinite(s) ? (Math.round(s * 10) / 10).toLocaleString('de-DE') + ' s' : '';
 
   document.getElementById('file').addEventListener('change', e => {
@@ -155,9 +162,9 @@
       const box = document.getElementById('m' + i);
       box.innerHTML = '';
       const v = document.createElement('video');
-      v.src = url; v.playsInline = true; v.preload = 'metadata'; v.controls = true; v.muted = !soundOn;
+      v.src = url; v.playsInline = true; v.preload = 'metadata'; v.controls = false; v.muted = !soundOn;
       v.addEventListener('timeupdate', () => { document.getElementById('l' + i).textContent = fmt(v.currentTime) + ' von ' + fmt(v.duration); });
-      v.addEventListener('loadedmetadata', () => { document.getElementById('l' + i).textContent = 'Länge: ' + fmt(v.duration); });
+      v.addEventListener('loadedmetadata', () => { document.getElementById('l' + i).textContent = 'Länge: ' + fmt(v.duration); if (i === 0) techCheck(v); });
       box.appendChild(v); vids[i] = v;
     });
     document.querySelectorAll('.ctl button').forEach(b => b.disabled = false);
@@ -165,6 +172,7 @@
     info.textContent = '„' + f.name + '“ geladen. Es bleibt auf deinem Gerät.';
   });
 
+  let last = -1;
   const stopOthers = keep => vids.forEach((v, i) => { if (v && i !== keep) v.pause(); });
   const startMine = i => { const v = vids[i]; if (!v) return; stopOthers(i); v.currentTime = 0; v.play().catch(() => {}); };
 
@@ -182,6 +190,62 @@
     }
   });
 
+  // Checkliste aus dem Briefing im Creator-Playbook. Haken bleiben nur in diesem Browser gespeichert.
+  const CK = {
+    ja: [
+      ['echt', 'Echt: dein Zimmer, dein Morgen, dein Handy'],
+      ['hook', 'Hook in den ersten 2 Sekunden, z. B. „Was ist das für ein Wecker?!“'],
+      ['app', 'App im Einsatz: klingeln, Aufgabe lösen, aus'],
+      ['fremd', 'Gern: Der Wecker gehört Partner, Freund oder Mitbewohner'],
+      ['deutsch', 'Auf Deutsch, Ton an oder mit Untertiteln'],
+      ['ende', 'Kein Aufruf am Ende: Das Video endet, wenn der Wecker aus ist'],
+      ['hooks', 'Gern 2–3 verschiedene Hooks zum selben Video']
+    ],
+    nein: [
+      ['gesund', 'Keine Versprechen zu Gesundheit oder Schlaf'],
+      ['preis', 'Preise nur so: 39,99 € im Jahr mit 3 Tagen gratis'],
+      ['apps', 'Keine anderen Wecker-Apps außer den Standard-Weckern von Android/iOS zeigen oder schlechtreden'],
+      ['musik', 'Keine fremde Musik ohne Rechte, keine fremden Marken'],
+      ['leute', 'Niemand ohne Zustimmung im Bild, keine Kinder'],
+      ['gefahr', 'Nichts Gefährliches (Auto fahren, mit Handy die Treppe runter)']
+    ],
+    tech: [
+      ['laenge', '15–45 Sekunden lang'],
+      ['hoch', 'Hochformat 9:16'],
+      ['aufl', 'Mindestens 1080 × 1920']
+    ]
+  };
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('getup-check') || '{}') || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem('getup-check', JSON.stringify(saved)); } catch (e) {} };
+  for (const k of Object.keys(CK)) {
+    document.getElementById('ck-' + k).innerHTML = CK[k].map(([id, t]) =>
+      `<li><label><input type="checkbox" data-ck="${id}"${saved[id] ? ' checked' : ''} /><span>${esc(t)}<b class="auto" id="a-${id}"></b></span></label></li>`).join('');
+  }
+  const boxes = [...document.querySelectorAll('[data-ck]')];
+  const count = () => { const n = boxes.filter(b => b.checked).length; document.getElementById('count').textContent = n === boxes.length ? 'Alles abgehakt. Ab damit zu Trybe!' : n + ' von ' + boxes.length + ' abgehakt'; };
+  document.getElementById('checks').addEventListener('change', e => { const b = e.target.closest('[data-ck]'); if (!b) return; saved[b.dataset.ck] = b.checked; save(); count(); });
+  document.getElementById('reset').addEventListener('click', () => { boxes.forEach(b => b.checked = false); saved = {}; save(); count(); });
+  count();
+
+  // Technik prüft die Seite selbst, sobald ein Video geladen ist.
+  function techCheck(v) {
+    const d = v.duration, w = v.videoWidth, h = v.videoHeight;
+    const res = {
+      laenge: [d >= 15 && d <= 45, fmt(d)],
+      hoch: [h > w && Math.abs(w / h - 9 / 16) < 0.02, w + ' × ' + h],
+      aufl: [Math.min(w, h) >= 1080 && Math.max(w, h) >= 1920, w + ' × ' + h]
+    };
+    for (const [id, [ok, txt]] of Object.entries(res)) {
+      const a = document.getElementById('a-' + id);
+      if (!isFinite(d) && id === 'laenge') { a.textContent = ''; continue; }
+      a.className = 'auto ' + (ok ? 'ok' : 'bad');
+      a.textContent = (ok ? '✓ ' : '✗ ') + 'dein Video: ' + txt;
+      const b = boxes.find(x => x.dataset.ck === id); b.checked = ok; saved[id] = ok;
+    }
+    save(); count();
+  }
+
   // Tipp ins Instagram-Video: Die Seite merkt, dass der Fokus in den Rahmen wandert, und startet
   // bzw. stoppt das eigene Video daneben. Danach holt sie den Fokus zurück, damit der nächste Tipp
   // wieder bemerkt wird.
@@ -190,7 +254,7 @@
       const el = document.activeElement;
       if (!el || el.tagName !== 'IFRAME' || el.dataset.row == null) return;
       const i = +el.dataset.row, v = vids[i];
-      if (v) { if (v.paused) startMine(i); else v.pause(); }
+      if (v) { if (!v.paused) v.pause(); else if (v.ended || v.currentTime === 0 || last !== i) startMine(i); else { stopOthers(i); v.play().catch(() => {}); } last = i; }
       setTimeout(() => { el.blur(); window.focus(); }, 400);
     }, 0);
   });
