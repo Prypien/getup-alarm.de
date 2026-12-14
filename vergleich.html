@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GET UP! – Video-Check für Creator</title>
+  <meta name="claude:search" content="Video-Check für GET UP!-Creator: links laufen virale Wecker-Reels von Instagram, rechts daneben das eigene Video, das man im Browser lädt. Beide lassen sich gleichzeitig abspielen, um Schnitt-Tempo, Übergänge und Länge zu vergleichen. Kirschrot-gelbes Retro-Pop-Design wie die GET UP!-Website." />
+  <meta name="description" content="Vergleiche dein Video mit viralen Wecker-Videos, bevor du es bei GET UP! einreichst." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#E8344E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="3d.css?v=20261128" />
+  <style>
+    .check { max-width: 72rem; margin: 0 auto; }
+    .load { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 22px; }
+    .load input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .load label.go { cursor: pointer; }
+    .load .info { font-weight: 600; }
+    .tipp { background: var(--cream); border: 3px solid var(--ink); border-radius: var(--radius); padding: 14px 18px; margin: 22px 0 0; box-shadow: 5px 5px 0 var(--ink); }
+    .tipp b { color: var(--cherry); }
+    .rows { display: grid; gap: 34px; padding-block: 34px 60px; }
+    .row { background: var(--cream); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); padding: 14px; }
+    .row h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; margin: 2px 4px 12px; line-height: 1.1; }
+    .row h3 span { font-family: var(--font-body); font-size: .95rem; color: var(--soft); margin-left: 8px; }
+    .pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; align-items: start; }
+    .side p { margin: 0 0 6px; font-weight: 700; font-size: .9rem; }
+    .frame { width: 100%; aspect-ratio: 9 / 19; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #000; }
+    .frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .empty { display: grid; place-items: center; text-align: center; height: 100%; padding: 14px; color: var(--cream); font-weight: 600; line-height: 1.35; background: var(--night); }
+    .ph { display: grid; place-items: center; gap: 10px; text-align: center; height: 100%; padding: 14px; background: var(--paper); color: var(--ink); font-weight: 600; }
+    .ph a { background: var(--yellow); border: 3px solid var(--ink); border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+    .ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ctl button { font: 600 .95rem var(--font-body); min-height: 44px; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); cursor: pointer; }
+    .ctl button[aria-pressed="true"] { background: var(--cherry); color: var(--cream); }
+    .ctl button:disabled { opacity: .45; cursor: default; }
+    .live { font-size: .9rem; color: var(--soft); margin-top: 6px; min-height: 1.4em; }
+    .list h2 { margin-top: 0; }
+    .list ul { padding-left: 1.2em; }
+    .list li { margin: 6px 0; }
+    @media (max-width: 560px) { .row { padding: 10px; } .pair { gap: 8px; } .ctl button { padding: 6px 10px; font-size: .85rem; } }
+  </style>
+</head>
+
+<body>
+<header class="bar">
+  <div class="inner gutter">
+    <a class="home" href="./">GET UP!</a>
+    <a class="cta" href="partner.html">CREATOR WERDEN</a>
+  </div>
+</header>
+
+<main>
+  <section class="panel cherry">
+    <div class="inner gutter check">
+      <p class="kicker">Für Creator · vor dem Einreichen</p>
+      <h1 class="pop"><span class="sm">Dein Video</span><span class="lg">im Vergleich.</span></h1>
+      <p class="lede">Links laufen Wecker-Videos, die schon viral gegangen sind. Rechts läuft dein Video. Spiel beide gleichzeitig ab und check Tempo, Schnitte, Übergänge und Länge.</p>
+      <div class="load">
+        <input type="file" id="file" accept="video/*" />
+        <label class="go" for="file">Mein Video laden</label>
+        <span class="info" id="info">Dein Video bleibt auf deinem Gerät. Es wird nirgends hochgeladen.</span>
+      </div>
+      <p class="tipp"><b>So geht’s:</b> Tipp links auf das Instagram-Video. Dein Video rechts startet automatisch im selben Moment von vorn. Nochmal tippen hält beide an. Ton kommt erst mal nur vom Vorbild, deinen Ton schaltest du mit „Mein Ton“ dazu.</p>
+    </div>
+  </section>
+
+  <section class="panel paper">
+    <div class="inner gutter check">
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="panel yellow">
+    <div class="inner gutter check list">
+      <h2 class="pop"><span class="sm">Darauf</span><span class="lg">achten wir.</span></h2>
+      <ul>
+        <li>Hook in den ersten 2 Sekunden, am besten als Frage: „Was ist das für ein Wecker?!“</li>
+        <li>Der Wecker gehört Partner, Freund oder Mitbewohner, aber du wirst davon geweckt.</li>
+        <li>Echtzeit: halb wach die Aufgaben lösen, bis der Wecker aus ist. Kein Abspann, kein Aufruf am Ende.</li>
+        <li>15 bis 45 Sekunden, Hochformat 9:16, mindestens 1080 × 1920, Ton an oder Untertitel.</li>
+      </ul>
+      <p><a class="go" href="partner.html">Zum Creator-Programm</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner gutter">
+    <nav aria-label="Rechtliches und Kontakt">
+      <a href="./">GET UP!</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="partner.html">Creator werden</a>
+      <a href="mailto:support@getup-alarm.de">support@getup-alarm.de</a>
+    </nav>
+    <p>Die Videos links gehören ihren Urhebern und werden über Instagram angezeigt.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Die Vorbild-Videos. Zum Austauschen nur diese Liste ändern: Konto und Kennung aus dem Reel-Link
+  // (instagram.com/reel/KENNUNG/). Aufrufe nur als Anzeige, Stand beim Eintragen.
+  const VIDEOS = [
+    { konto: 'andiandalex.pushclock', id: 'DfkNhS5N3kG', aufrufe: '1,3 Mio.' },
+    { konto: 'ailenmornings',         id: 'DgYkXWRvJNU', aufrufe: '1,1 Mio.' },
+    { konto: 'ailenmornings',         id: 'DgTr9dtsuVz', aufrufe: '298.000' },
+    { konto: 'ailenmornings',         id: 'DgRBFg9B5Ky', aufrufe: '284.000' },
+    { konto: 'andiandalex.pushclock', id: 'Df_PHZXhsaE', aufrufe: '173.000' },
+    { konto: 'andiandalex.pushclock', id: 'Df0vBGtscpr', aufrufe: '108.000' },
+    { konto: 'andiandalex.pushclock', id: 'DgWA02iBJgq', aufrufe: '96.900' },
+    { konto: 'ailenmornings',         id: 'DgJg5dvxpJR', aufrufe: '54.100' },
+    { konto: 'meeddongz',             id: 'Dg554fsBGrP', aufrufe: '8.200' },
+    { konto: 'wakeup.ios',            id: 'Dgym2Cshj4O', aufrufe: '3.300' }
+  ];
+
+  // Instagram lässt sich nur auf der echten Seite einbetten; in Vorschauen steht dort ein Platzhalter.
+  const h = location.hostname;
+  const EMBED = h === '' || h === 'localhost' || h === '127.0.0.1' || /(^|\.)getup-alarm\.de$/.test(h) || /github\.io$/.test(h);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rowsEl = document.getElementById('rows');
+  rowsEl.innerHTML = VIDEOS.map((v, i) => {
+    const link = 'https://www.instagram.com/reel/' + encodeURIComponent(v.id) + '/';
+    const left = EMBED
+      ? `<iframe data-row="${i}" src="${link}embed/" title="Vorbild ${i + 1} von @${esc(v.konto)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen" scrolling="no"></iframe>`
+      : `<div class="ph"><span>Hier läuft auf getup-alarm.de das Instagram-Video von @${esc(v.konto)}.</span><a href="${link}" target="_blank" rel="noopener">Auf Instagram ansehen</a></div>`;
+    return `<article class="row">
+      <h3>Vorbild ${i + 1}<span>@${esc(v.konto)} · ${esc(v.aufrufe)} Aufrufe</span></h3>
+      <div class="pair">
+        <div class="side"><p>Vorbild</p><div class="frame">${left}</div></div>
+        <div class="side"><p>Dein Video</p><div class="frame mine" id="m${i}"><div class="empty">Lade oben dein Video, dann erscheint es hier.</div></div>
+          <div class="ctl">
+            <button type="button" data-act="play" data-i="${i}" disabled>Mein Video ▶</button>
+            <button type="button" data-act="sound" data-i="${i}" aria-pressed="false" disabled>Mein Ton</button>
+          </div>
+          <div class="live" id="l${i}"></div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  const vids = [];
+  let url = null, soundOn = false;
+  const fmt = s => isFinite(s) ? (Math.round(s * 10) / 10).toLocaleString('de-DE') + ' s' : '';
+
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(f);
+    vids.length = 0;
+    VIDEOS.forEach((_, i) => {
+      const box = document.getElementById('m' + i);
+      box.innerHTML = '';
+      const v = document.createElement('video');
+      v.src = url; v.playsInline = true; v.preload = 'metadata'; v.controls = true; v.muted = !soundOn;
+      v.addEventListener('timeupdate', () => { document.getElementById('l' + i).textContent = fmt(v.currentTime) + ' von ' + fmt(v.duration); });
+      v.addEventListener('loadedmetadata', () => { document.getElementById('l' + i).textContent = 'Länge: ' + fmt(v.duration); });
+      box.appendChild(v); vids[i] = v;
+    });
+    document.querySelectorAll('.ctl button').forEach(b => b.disabled = false);
+    const info = document.getElementById('info');
+    info.textContent = '„' + f.name + '“ geladen. Es bleibt auf deinem Gerät.';
+  });
+
+  const stopOthers = keep => vids.forEach((v, i) => { if (v && i !== keep) v.pause(); });
+  const startMine = i => { const v = vids[i]; if (!v) return; stopOthers(i); v.currentTime = 0; v.play().catch(() => {}); };
+
+  rowsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const i = +b.dataset.i;
+    if (b.dataset.act === 'play') {
+      const v = vids[i]; if (!v) return;
+      if (v.paused) { stopOthers(i); v.play().catch(() => {}); } else v.pause();
+    } else {
+      soundOn = !soundOn;
+      vids.forEach(v => { if (v) v.muted = !soundOn; });
+      document.querySelectorAll('[data-act="sound"]').forEach(x => x.setAttribute('aria-pressed', String(soundOn)));
+    }
+  });
+
+  // Tipp ins Instagram-Video: Die Seite merkt, dass der Fokus in den Rahmen wandert, und startet
+  // bzw. stoppt das eigene Video daneben. Danach holt sie den Fokus zurück, damit der nächste Tipp
+  // wieder bemerkt wird.
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      const el = document.activeElement;
+      if (!el || el.tagName !== 'IFRAME' || el.dataset.row == null) return;
+      const i = +el.dataset.row, v = vids[i];
+      if (v) { if (v.paused) startMine(i); else v.pause(); }
+      setTimeout(() => { el.blur(); window.focus(); }, 400);
+    }, 0);
+  });
+}
+</script>
+</body>
+</html>
