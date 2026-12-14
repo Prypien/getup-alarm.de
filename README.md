@@ -9,6 +9,7 @@ Ausgeliefert über GitHub Pages aus `main`, Domain über die Datei `CNAME`.
 | `privacy.html`, `delete.html`, `impressum.html` | Rechtsseiten, in den Stores und bei Meta verlinkt |
 | `partner.html` | Creator-Programm (`/partner`) mit Bewerbungsformular, Versand über FormSubmit an `team@getup-alarm.de` (im Formular steht statt der Adresse die Kennung von FormSubmit, gegen Spam); verlinkt in Menü, Fußzeile und Hinweis auf der Startseite |
 | `download.html` | Ein Link zum Teilen (`/download`): iPhone/iPad landen sofort im App Store, Android bei Google Play, Computer sehen beide Knöpfe. `utm_*`-Angaben gehen an Google Play als `referrer` mit; `/download?bleiben` zeigt die Seite auch auf dem Handy |
+| `vergleich.html` | Video-Check für Creator (`/vergleich`): links virale Wecker-Reels als Instagram-Einbettung, rechts das eigene Video (nur im Browser geladen, kein Upload). Tipp ins Reel startet das eigene Video mit. Die Reels stehen in der Liste `VIDEOS` im Skript; `noindex` |
 | `join.html` | Einladungslink (`/join.html#CODE`), öffnet die App oder zeigt den Code |
 | `404.html` | Seite für unbekannte Adressen |
 | `.well-known/` | App-Verknüpfung für iOS (`apple-app-site-association`) und Android (`assetlinks.json`) |
